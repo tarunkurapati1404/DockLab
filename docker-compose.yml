@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - docklab-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 3s
+
+  client:
+    image: curlimages/curl
+    depends_on:
+      app:
+        condition: service_healthy
+    command: http://app:5000/
+
+volumes:
+  docklab-data:
