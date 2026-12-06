@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+RUN useradd -m appuser
+COPY doctor-requirements.txt .
+RUN pip install --no-cache-dir -r doctor-requirements.txt
+COPY doctor.py .
+USER appuser
+ENTRYPOINT ["python", "doctor.py"]
